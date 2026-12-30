@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>星轨工厂 | V2.1 万格工厂与并行物流</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#cbd4dc;color:#1b3042;font:15px/1.72 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{background:white;width:794px;height:1122px;padding:42px 54px 60px;position:relative;break-after:page;margin:auto}section:last-child{break-after:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}header,footer{color:#66788a;font:600 12px/1.5 Menlo,monospace;letter-spacing:1px}header{padding-bottom:14px;border-bottom:1px solid #c5ced7}header b:before{content:"";display:inline-block;background:#f4ac27;width:9px;height:9px;margin-right:9px;transform:rotate(45deg)}footer{position:absolute;bottom:30px;left:54px;right:54px;border-top:1px solid #c5ced7;padding-top:10px}h1,h2,h3,p{margin:0}h2{font-size:34px;line-height:1.3;color:#102332;margin:23px 0 10px;font-weight:800;letter-spacing:1px}h3{font-size:19px;color:#163249;margin:23px 0 8px;line-height:1.5}p{margin-bottom:10px}h3 span,.code,.over{font:700 13px Menlo,monospace;color:#007063;letter-spacing:1.2px}h3 span{margin-right:12px}
+.lead{font-size:16px;color:#425a70;line-height:1.72;margin-bottom:18px}.note{font-size:14px;padding:12px 16px;margin:17px 0 0;background:#fff5de;border-left:4px solid #fab335}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px;line-height:1.6}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #cfd9df}th{font-size:13px;color:white;background:#173047;font-weight:550;white-space:nowrap}tr:nth-child(odd) td{background:#f2f6f8}td:first-child{font-weight:650;white-space:nowrap}strong{color:#0a685d}img{display:block;width:100%;border-radius:6px}figure{margin:0}figcaption,.small{font-size:12.5px;color:#52697c;line-height:1.6;margin-top:7px}pre{padding:14px 19px;white-space:pre-wrap;background:#122637;color:#f3f7ff;border-radius:5px;font:13px/1.55 Menlo,monospace}code{font:13px Menlo,monospace;color:#0c655f}ul,ol{padding-left:22px;margin:8px 0}li{margin:6px 0}
+#cover{color:white;background:#0e1926}#cover h1{font-size:60px;line-height:1.35;margin-top:38px;letter-spacing:5px}#cover header,#cover footer{color:#bbbbcb;border-color:#405063}#cover .lead{color:#ccd7df;font-size:22px;margin-bottom:32px}#cover .over{color:#ffc14f}#cover img{border:1px solid #354355}#cover .row{margin-top:31px;justify-content:flex-start;gap:32px}#cover .row b{display:block;font:700 29px/1.5 Menlo;color:#ffc14f}#cover .row div{min-width:130px;color:#c2d0db;font-size:14px}#cover .note{margin-top:32px;background:#1a2a3b;line-height:2;color:#deebf5}
+.flow{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:13px 16px;background:#ebf5f3;line-height:1.6;color:#13695f;font-weight:700;font-size:14px;border-radius:4px}.flow b{color:#64867d}.shot{display:grid;grid-template-columns:318px 1fr;align-items:center;gap:22px;margin:0;padding:18px 0;border-bottom:1px solid #cfd9df}.shot h3{margin:0 0 7px}.shot p{font-size:14px;line-height:1.6;margin:4px 0}.shot strong{font:700 13px Menlo,monospace}.metrics td,.metrics th{padding:8px 9px}.stack{display:grid;grid-template-columns:1fr 1fr;gap:18px}.stack div{padding:14px;background:#f0f5f8;font-size:14px}.stack h3{margin:0 0 4px;font-size:16px}.art{display:flex;justify-content:space-evenly;padding:2px;background:#132333;border-radius:6px}.art img{width:91px}.art div{font-size:12px;color:#d6e4ec;text-align:center;padding-bottom:9px}.art img{margin:-3px 0 -13px}.compact{font-size:14px}.compact h3{margin-top:18px}.compact td{padding:8px 9px}
+@page{size:794px 1122px;margin:0}
+@media screen{section{margin:12px auto;box-shadow:0 6px 24px #29384724}}
+
+section:nth-child(2),section:nth-child(6){font-size:14.5px;line-height:1.61}
+section:nth-child(6) td{padding-block:7px}
+.shot{padding-block:11px}
+section:nth-child(7) pre,section:nth-child(8) pre{font-size:12.5px;line-height:1.46;padding:11px 18px}
+section:nth-child(7) td,section:nth-child(8) td{padding:6px 9px}
+section:nth-child(7) .stack div{padding:11px;font-size:13.5px}
+section:nth-child(7) .note,section:nth-child(7) p,section:nth-child(8) p{line-height:1.53}
+section:nth-child(7) .lead{margin-bottom:10px}
+#cover .row{margin-top:43px}
+#cover h1{margin-top:62px}
+#cover .note{margin-top:56px}
+section{font-size:14.5px;line-height:1.6}section h3{margin:18px 0 7px}section p{margin-bottom:8px}section header{letter-spacing:.4px}section .note{margin:12px 0;line-height:1.55}section table td{padding:7px 9px}
+.screen{width:92%;margin:0 auto}.pair img{width:91%;margin:6px auto 10px}
+.pair h3{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}.pair h3 span{font-size:14px;margin:0}
+#cover .row{gap:26px}#cover .note{margin-top:40px}
+section:nth-child(7) p,section:nth-child(7) .lead{line-height:1.65}
+.twocol{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}.twocol h3:first-child{margin-top:0}.pair img{width:87%}.tag{font:600 12px Menlo,monospace;color:#01786a}section{font-size:15px}#cover .note{margin-top:38px}.shot p{margin-bottom:9px}.flow span{font-weight:600}.flow i{font:700 14px Menlo;color:#46877f} .strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ccd9df;border-bottom:1px solid #ccd9df;padding:15px 0;margin:18px 0;gap:10px}.strip strong{display:block;font:700 24px Menlo;color:#09695e}.strip div{font:14px system-ui;color:#48596b}footer{letter-spacing:.5px}section:nth-child(4)>img {width:89%;margin:0 auto}section:nth-child(4) .strip{margin:12px 0;padding:10px 0}
+section:nth-child(6) .screen {width:79%}section:nth-child(6) h3{margin-top:10px}section:nth-child(6) td {padding:5px 8px}section:nth-child(6) p {line-height:1.55}
+</style></head><body>
+<section id="cover">
+<header><b>ORBITAL WORKS</b><span>V2.1　/　FIELD GUIDE</span></header>
+<h1>星轨工厂</h1><p class="lead">万格工厂与并行物流</p>
+<img src="photos/cover.jpg" alt="双翼星河港运行全景">
+<div class="row"><div><b>513 × 513</b>沙盒地图</div><div><b>32,768</b>可建设格数</div><div><b>1 → 4</b>单网并行分配</div><div><b>16</b>预设蓝图</div></div>
+<p class="note">用桌面浏览器直接打开 HTML。点击顶栏「演示」巡览三座万格工厂。想自己操作时，按 B 选「万象晶格阵」，再按 P，看一张连通网络如何分到四个 Worker 上运行。</p>
+<footer><b>星轨工厂　/　玩家与开发者手册</b><span>01　/　08</span></footer></section>
+<section>
+<header><b>01　/　玩家操作</b><span>ORBITAL WORKS　V2.1</span></header>
+<h2>从全厂追踪到一件货物</h2>
+<p class="lead">新游戏从双翼星河港开始。三座万格工厂首次打开时都已经运行了 180 个游戏秒。用蓝图库的重开功能或导入 JSON，就能从第一块矿石出发，观察整条产线如何启动。</p>
+<div class="twocol"><img src="photos/atlas.jpg" alt="万象晶格阵地图与分区调度面板">
+<div><h3>查看当前的计算分配</h3>
+<p>按 B 载入万象晶格阵。按 M 看设备格数、生产分区和活跃网络。选择「最多 4 线程」，查看实际启动的 Worker 数及各自的设备数。</p>
+<p>从面板点击「线程分色」或在工厂按 P。黄色菱形标出交界的发货格。右上角的计数只在货物成功跨线程时增加。重新分配后从零开始计数。</p>
+<h3>检查某一处交界</h3>
+<p>再按 M，选择「下一处交界」放大。点设备检查在途货物、库存与出口状态。可重复跳转，按 F 返回工厂全景。</p>
+<p>点击小地图也可跳转。要精准复现本手册里的位置，请在地图底部输入 X、Y 坐标，再点「定位」。</p>
+<h3>切换视角</h3>
+<p>拖动地面平移，滚轮或双指缩放。远景点击一次先放大。建造时按住 Shift 再拖动可以移动镜头。打开地图或蓝图库会暂停模拟。</p></div></div>
+<h3>操作速查</h3>
+<table><tr><th>按键</th><th>作用</th></tr>
+<tr><td>空格 / 1×、2×、4×</td><td>暂停或继续，右上角调速。演示中可按 → 换镜头，Esc 返回工厂。</td></tr>
+<tr><td>B / K / H</td><td>蓝图库、科技树、玩法指南与历代演示。演示使用独立世界。</td></tr>
+<tr><td>V / T / G</td><td>查看最近 10 秒的物流热力、开关设备标签、开关地面网格。</td></tr>
+<tr><td>R / X / Z / Esc</td><td>旋转方向、拆除、撤销上一次编辑、退出工具。</td></tr></table>
+<footer><b>星轨工厂　/　操作</b><span>02　/　08</span></footer></section>
+<section class="pair">
+<header><b>02　/　双翼与螺旋</b><span>BLUEPRINTS　15 + 14</span></header>
+<h2>沿两条不同的干线巡厂</h2>
+<h3>双翼星河港<span>13,191 格　/　343 分区　/　98 座车间</span></h3>
+<img src="photos/estuary.jpg" alt="双翼星河港全景">
+<p>沿中央航道找到 (0, 0)。左右两岸从相反方向送来成品，和上游货流共用合流器。顺着出口走五格，分流器把部分货物引向仓库。定位到 (−6, 5)，观察机械臂如何取走超过保留量的货物。</p>
+<h3>焰心螺旋城<span>13,935 格　/　338 分区　/　108 座车间</span></h3>
+<img src="photos/helix.jpg" alt="焰心螺旋城全景">
+<p>从外圈的 (−107, −130) 开始。车间把成品并入顺时针干线，沿途站台就近卸货。停掉旁边的货运站，等支线排满，再看分流器如何将后续货物送往内圈。实验结束后重新启动货运站。</p>
+<div class="note">三个新预设都保留真实矿点、能源和订单。整厂首次启动后，采矿机、运输格、加工设备及货站都已产生过吞吐。用 V 切换热力图，点击具体设备确认当前是否堵塞。</div>
+<footer><b>星轨工厂　/　干线设计</b><span>03　/　08</span></footer></section>
+<section>
+<header><b>03　/　万象晶格阵</b><span>BLUEPRINT　16</span></header>
+<h2>让 144 座车间共用一张网</h2>
+<p class="lead">12 条横向干线与 12 条纵向干线经过 144 组换线节点。沿横线前进的成品可以直行，也可以提前转入纵向通道。每一行都有独立的卸货支线，末端另设货站。</p>
+<img src="photos/matrix.jpg" alt="万象晶格阵全景">
+<div class="strip"><div><strong>25,932</strong>设备与运输格</div><div><strong>704</strong>生产分区</div><div><strong>1,662</strong>跨分区连接</div><div><strong>81</strong>四路计算交界</div></div>
+<div class="shot"><img src="photos/bridge.jpg" alt="横纵物流的换线桥"><div><h3>观察桥上与桥下</h3><p class="tag">X −3　Y 21</p><p>横向货流穿越桥面，纵向来货从另一层通过。在 (−3, 25)，纵向来货与从横线提前转出的货物合流。再向前五格就是分流器。</p></div></div>
+<h3>试着改变局部吞吐量</h3>
+<p>在 (16, −23) 找到总装机。齿轮、电路板和蓄电池各消耗一件才能产出一套组件。暂停其中一条支线，再打开 V，比较支线、总装机和下游干线的吞吐变化。混合干线仍会收到其他车间的货物。</p>
+<p class="note">左上角的订单速率仅统计当前目标物品。看全厂多种成品时，点击订单或资源栏查看交付情况。成品进入货站才算交付，中途每次跨线程运输只增加交接计数。</p>
+<footer><b>星轨工厂　/　晶格设计</b><span>04　/　08</span></footer></section>
+<section>
+<header><b>04　/　并行调度</b><span>SIMULATION　20 Hz</span></header>
+<h2>一次模拟步如何跨越四个线程</h2>
+<img class="screen" src="photos/sectors.jpg" alt="四路分色与跨线程连接">
+<h3>按连接找网络，按负载分任务</h3>
+<p>16 × 16 格的空间分区用于索引。沿实际出料口、分流出口、双层跨线桥和机械臂取料方向建立依赖，合并跨区连接。小网络可以完整分配，大网络沿跨度较长的坐标轴递归切分，权重为活跃格数。</p>
+<p>晶格阵的 576 格光伏阵列只参与公共电网。剩余 25,356 格在四路模式下各分得 6,339 格。不同颜色表示不同 Worker。黄色标记只出现在跨线程线路的发货端。</p>
+<div class="flow"><span>共享时钟和电力</span><i>→</i><span>区内并行推进</span><i>→</i><span>交界按序结算</span><i>→</i><span>回写修正</span></div>
+<h3>让抢料结果与串行运行一致</h3>
+<p>每个 Worker 独立推进生产、运输计时、机械臂和区内交接。读写到交界格的操作先延后。如果后续操作依赖这些未定结果，它也要延后。合流器的其他候选供料方、分流器的备选出口都在检查范围内。</p>
+<p>主线程收齐同一步结果，先按原序处理机械臂，再按全局轮转顺序处理待定发货，最后结算订单。改变的格子在下次派工前同步到对应 Worker。存在跨线程连接时每步都设置同步点。</p>
+<p class="note">「上批延后结算」包括等待仲裁及其后续依赖，可能因堵塞而没有货物移动。「本轮交接」仅累计跨线程的成功运输。两个数字含义不同。</p>
+<footer><b>星轨工厂　/　调度</b><span>05　/　08</span></footer></section>
+<section>
+<header><b>05　/　渲染与数据</b><span>CANVAS 2D　/　WEB WORKERS</span></header>
+<h2>按观察距离控制绘制成本</h2>
+<p class="lead">靠近工厂时需要辨认材料、机器状态和转向。拉到全景时，最重要的是货流是否还在移动。两种距离共用同一份模拟结果，切换镜头不会改变产量。</p>
+<img class="screen" src="photos/seam.jpg" alt="交界处的设备近景">
+<h3>把画面分成静态与动态两部分</h3>
+<table><tr><th>层次</th><th>绘制与更新条件</th></tr>
+<tr><td>视野与索引</td><td>按 16 × 16 格筛选相交分区，再按投影坐标裁剪。相机移动或编辑后更新可见队列。</td></tr>
+<tr><td>远景缓存</td><td>全厂达到 6,000 格且投影单位小于 8 像素时，复用地表与厂房投影。工厂切换或布局修订后重建。投影缓冲上限为 3,270 × 2,100 像素。</td></tr>
+<tr><td>运动货物</td><td>远景将传送带上的货物绘制成彩色光点。放大后恢复桥层、方向、机械臂和独立货物图像。热力图按最近 10 秒的真实记录着色。</td></tr>
+<tr><td>地图与分色</td><td>小地图复用布局底图。P 读取当前调度分配，M 还可选择分区边界，两种视图可分别观察。</td></tr></table>
+<h3>减少线程间传输</h3>
+<p>Worker 保留自己的模拟状态。每个设备用一个 32 位整数打包进度、等待、方向和两层货物，附带稀疏库存与新增运输时间戳。整块数组通过可转移缓冲发送。主线程比较前次状态，仅展开变化的标量，同时补记吞吐和历史。</p>
+<div class="note">主线程还处理界面、存档和交界仲裁。通信、内存与交界数量都会影响收益。密集抢料或高频编辑时，可在 M 中改用两路或主线程，比较本机最近批次的 P95。</div>
+<footer><b>星轨工厂　/　渲染</b><span>06　/　08</span></footer></section>
+<section>
+<header><b>06　/　实测结果</b><span>APPLE M4　/　CHROMIUM</span></header>
+<h2>同一份世界存档下的对比</h2>
+<p class="lead">在本机无头 Chromium 159.0.8154.6、1440 × 900、1× 下测量。两版各自从相同的预热快照恢复，在全景运行后对着屏幕中心交替缩放。表中单位为毫秒，P95 越低越好。</p>
+<table><tr><th>单网蓝图</th><th>V2.0 步耗时</th><th>V2.1 步耗时</th><th>V2.0 缩放帧间隔</th><th>V2.1 缩放帧间隔</th></tr>
+<tr><td>焰心螺旋城</td><td>8.6</td><td>4.0</td><td>133.4</td><td>33.3</td></tr>
+<tr><td>双翼星河港</td><td>8.1</td><td>4.1</td><td>116.8</td><td>33.3</td></tr>
+<tr><td>万象晶格阵</td><td>12.6</td><td>5.8</td><td>233.4</td><td>33.3</td></tr></table>
+<p>每张图采样 240 个稳定视角帧间隔和 30 个连续缩放帧间隔。步耗时从派工到主线程完成提交，包含通信与调度等待。V2.0 三张图均使用一个 Worker，V2.1 均使用四个。两版同时存在多项实现差异。</p>
+<div class="strip"><div><strong>54%</strong>晶格阵步耗时降幅</div><div><strong>86%</strong>缩放帧间隔降幅</div><div><strong>16.8 ms</strong>静止视角帧间隔 P95</div><div><strong>20 Hz</strong>目标模拟频率</div></div>
+<h3>第 180 至 240 秒实际交付</h3>
+<table><tr><th>工厂</th><th>芯片</th><th>蓄电池</th><th>组件</th><th>通货交界 / 全部</th><th>跨线程件次</th></tr>
+<tr><td>焰心螺旋城</td><td>2,752</td><td>2,599</td><td>1,168</td><td>71 / 71</td><td>2,919</td></tr>
+<tr><td>双翼星河港</td><td>2,754</td><td>2,235</td><td>1,083</td><td>46 / 46</td><td>1,781</td></tr>
+<tr><td>万象晶格阵</td><td>3,845</td><td>2,964</td><td>1,756</td><td>81 / 81</td><td>3,225</td></tr></table>
+<p>用串行收料事件独立统计路径和件次，比较四路分配下同步点实际记录的成功交接总数。三张图的计数一致，第 4,800 步完整状态也一致。交接次数会重复记录多次跨线程的同一件货物。</p>
+<h3>额外压力测试</h3>
+<p>在 32,768 格的多条独立生产线上，两版均使用四个 Worker。步耗时 P95 从 13.9 降到 6.8 毫秒。V2.1 还完成了导入、存档回读和重新加载。单一连通网单独测到 25,932 格。</p>
+<div class="note">以上为本机抽样，未测手机真机、长时间后台运行或每一种玩家布局。缩放指标为相邻动画帧的时间差。4× 是请求速度，设备达不到目标时，游戏时间会慢于预期。</div>
+<footer><b>星轨工厂　/　性能与验证</b><span>07　/　08</span></footer></section>
+<section>
+<header><b>07　/　数据与开发</b><span>BUILD　/　TEST　/　EXTEND</span></header>
+<h2>保留进度，复现实验</h2>
+<h3>蓝图与进度</h3>
+<p>在 B 中切换独立存档，或将产线与矿点追加到当前沙盒。追加需要足够的空地和格数预算，按 Z 可撤销。蓝图 JSON 记录布局、矿点和订单。导入从零库存开始，确认后覆盖外部导入槽。导入前请先导出要保留的布局。</p>
+<p>浏览器按站点或本地文件路径隔离数据。每 8 秒、切换、隐藏与离开时尝试保存。小存档用 localStorage，大地图优先用 IndexedDB。关闭前点击保存并确认提示。保留旧 HTML 和原浏览器数据，跨路径时已有进度可能不可见。</p>
+<h3>从源代码构建</h3>
+<p>仓库包含图像、TypeScript 源码、测试和本手册。构建后生成单文件游戏和 16 份 JSON 蓝图。开发使用 Node.js 26 与 npm，构建时由 esbuild 将 Worker、图像和压缩过的预热存档内联到独立网页。</p>
+<pre>npm ci
+npm run check
+npm run build
+npm test
+npx playwright install chromium
+npm run qa
+npm run bench:network
+node tests/max.mjs</pre>
+<table><tr><th>文件</th><th>切入点</th></tr>
+<tr><td>src/continent.ts</td><td>三套万格工厂的生成规则，含旋转、直线、分支、合流、跨线桥与矿点。</td></tr>
+<tr><td>src/sim.ts</td><td>固定步长的生产、接收、取料、派送与订单结算。串行对照也使用这里的规则。</td></tr>
+<tr><td>src/partition.ts</td><td>计算分配、依赖标记、二进制打包和同步点结算。</td></tr>
+<tr><td>src/pool.ts</td><td>Worker 创建、派工、代次与步号检查、超时和主线程回退。</td></tr>
+<tr><td>src/view.ts</td><td>等距投影、视口裁剪、静态图层、动态货流与线程分色。</td></tr>
+<tr><td>tests/linked.mjs</td><td>浏览器驱动 4 路与 2 路运行，读回实际存档，比对同一步的串行状态。</td></tr></table>
+<p>首次构建会从零模拟各座大工厂，后续按布局和模拟器源码复用预热数据。新增蓝图时应检查每个非发电设备都产生过吞吐，再验证交接、物料守恒、缺电与停机恢复。</p>
+<div class="note">测试说明见仓库内 docs/guide.md 与 docs/benchmark.md。离线版无需服务器，禁用 Worker 时会在主线程继续。项目为本地单人游戏，未接入云存档。</div>
+<footer><b>星轨工厂　/　构建</b><span>08　/　08</span></footer></section>
+</body></html>

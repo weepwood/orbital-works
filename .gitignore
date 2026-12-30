@@ -1,0 +1,20 @@
+# Dependencies, build output and local testing
+node_modules/
+dist/
+_site/
+playwright-report/
+test-results/
+coverage/
+*.tsbuildinfo
+*.log
+__pycache__/
+*.pyc
+
+# Local configuration and editor state
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

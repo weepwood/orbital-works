@@ -1,0 +1,33 @@
+{
+  "name": "orbital-works",
+  "private": true,
+  "version": "2.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types tests/sim.mjs && node --experimental-strip-types tests/logistics.mjs && node --experimental-strip-types tests/zones.mjs && node --experimental-strip-types tests/networks.mjs",
+    "qa": "node tests/browser.mjs && node --experimental-strip-types tests/progression.mjs && node --experimental-strip-types tests/scale.mjs && node --experimental-strip-types tests/linked.mjs",
+    "format": "prettier --write --single-quote --no-semi --print-width 108 src/*.ts src/*.css tools/*.mjs tests/*.mjs",
+    "manual": "node tools/print.mjs",
+    "movie": "node tools/movie.mjs",
+    "bench": "node --experimental-strip-types tests/load.mjs && node --experimental-strip-types tests/bench.mjs",
+    "bench:network": "node --experimental-strip-types tests/continent-perf.mjs && node --experimental-strip-types tests/transfers.mjs",
+    "pages": "npm run build && node --experimental-strip-types tools/pages.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.65.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "description": "星轨工厂 · 浏览器里的自动化工厂，支持万格蓝图与多线程物流模拟",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weepwood/orbital-works.git"
+  },
+  "homepage": "https://weepwood.github.io/orbital-works/",
+  "bugs": {
+    "url": "https://github.com/weepwood/orbital-works/issues"
+  }
+}
